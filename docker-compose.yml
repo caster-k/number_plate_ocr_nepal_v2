@@ -1,0 +1,15 @@
+services:
+  license-plate-ocr:
+    build: .
+    image: license-plate-system-v2:latest
+    container_name: license-plate-ocr-v2
+    ports:
+      - "8000:8000"
+    volumes:
+      # PaddleOCR 3.x downloads its models into ~/.paddlex on first run;
+      # keep it in a named volume so restarts don't re-download them.
+      - paddleocr-models:/root/.paddlex
+    restart: unless-stopped
+
+volumes:
+  paddleocr-models:

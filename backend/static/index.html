@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Nepal License Plate Recognition
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <h1>
+            Nepal License Plate Recognition
+        </h1>
+
+    </header>
+
+
+    <!-- =====================================================
+         CAMERA CONTROLS
+    ====================================================== -->
+
+    <section class="camera-section">
+
+        <h2>
+            Camera
+        </h2>
+
+
+        <div class="camera-select-container">
+
+            <label for="cameraSource">
+                Camera Source:
+            </label>
+
+
+            <select id="cameraSource">
+
+                <option value="ipwebcam">
+                    📱 Phone - IP Webcam
+                </option>
+
+                <option value="laptop">
+                    💻 Browser Camera
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div
+            id="cameraFacingContainer"
+            class="camera-select-container"
+            style="display: none;"
+        >
+
+            <label for="cameraFacing">
+                Camera Facing:
+            </label>
+
+
+            <select id="cameraFacing">
+
+                <option value="auto">
+                    🔄 Auto
+                </option>
+
+                <option value="front">
+                    🤳 Front
+                </option>
+
+                <option value="back">
+                    📷 Back
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- =================================================
+             CAMERA DISPLAY
+        ================================================== -->
+
+        <div class="camera-container">
+
+            <!-- Laptop camera -->
+
+            <video
+                id="camera"
+                autoplay
+                playsinline
+            ></video>
+
+
+            <!-- IP Webcam -->
+
+            <img
+                id="ipCamera"
+                alt="IP Webcam"
+            >
+
+
+            <div
+                id="cameraPlaceholder"
+                class="camera-placeholder"
+            >
+                Camera stopped
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             BUTTONS
+        ================================================== -->
+
+        <div class="button-container">
+
+            <button
+                id="startCamera"
+                class="primary-button"
+            >
+                ▶ Start Camera
+            </button>
+
+
+            <button
+                id="stopCamera"
+                class="stop-button"
+                disabled
+            >
+                ⏹ Stop Camera
+            </button>
+
+
+            <button
+                id="capture"
+                class="capture-button"
+                disabled
+            >
+                📸 Capture & Detect
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         STATUS
+    ====================================================== -->
+
+    <div
+        id="status"
+        class="status"
+    >
+        Camera stopped
+    </div>
+
+
+    <!-- =====================================================
+         HIDDEN CANVAS
+    ====================================================== -->
+
+    <canvas
+        id="canvas"
+        style="display: none;"
+    ></canvas>
+
+
+    <!-- =====================================================
+         RESULTS
+    ====================================================== -->
+
+    <section class="results-section">
+
+        <h2>
+            Detection Result
+        </h2>
+
+
+        <div class="image-grid">
+
+
+            <!-- Captured image -->
+
+            <div class="image-card">
+
+                <h3>
+                    Captured Image
+                </h3>
+
+                <img
+                    id="capturedImage"
+                    alt="Captured image"
+                >
+
+            </div>
+
+
+            <!-- Plate -->
+
+            <div class="image-card">
+
+                <h3>
+                    License Plate
+                </h3>
+
+                <img
+                    id="plateImage"
+                    alt="Detected license plate"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             OCR
+        ================================================== -->
+
+        <div class="ocr-container">
+
+
+            <div class="ocr-card">
+
+                <h3>
+                    English OCR
+                </h3>
+
+                <div
+                    id="englishResult"
+                    class="ocr-text"
+                >
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="ocr-card">
+
+                <h3>
+                    Nepali OCR
+                </h3>
+
+                <div
+                    id="nepaliResult"
+                    class="ocr-text nepali"
+                >
+                    -
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
+
